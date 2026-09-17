@@ -25,7 +25,7 @@ app.get('/info', (req, res) => {
   })
 })
 
-app.get('/api/persons/:id', (req, res) => {
+app.get('/api/persons/:id', (req, res, next) => {
   const id = req.params.id
 
   Person.findById(id)
@@ -40,11 +40,11 @@ app.get('/api/persons/:id', (req, res) => {
       console.log(error)
       // res.status(500).end()
       // res.status(400).send({ error: 'malformated id'})
-      next(error) // if without argument jump ti next route or middlewear, if with argument go to error handler middlewear
+      next(error) // if without argument jump to next route or middlewear, if with argument go to error handler middlewear
     })
 })
 
-app.delete('/api/persons/:id', (req, res) => {
+app.delete('/api/persons/:id', (req, res, next) => {
   Person.findByIdAndDelete(req.params.id)
     .then(() => {
       res.status(204).end()
@@ -52,7 +52,7 @@ app.delete('/api/persons/:id', (req, res) => {
     .catch(err => next(err))
 })
 
-app.post('/api/persons', (req, res) => {
+app.post('/api/persons', (req, res, next) => {
   if(!req.body) return res.status(400).json({ error: 'Person missing!'})
 
   const {name, number} = req.body
@@ -71,7 +71,7 @@ app.post('/api/persons', (req, res) => {
     .catch(err => next(err))
 })
 
-app.put('/api/persons/:id', (req, res) => {
+app.put('/api/persons/:id', (req, res, next) => {
   const { name, number } = req.body
 
   const person = {
@@ -91,7 +91,7 @@ const unknownEndpoint = (request, response) => {
 }
 app.use(unknownEndpoint)
 
-let errorHandler = (error, request, response, next) => {
+const errorHandler = (error, request, response, next) => {
   console.log(error.message)
 
   if(error.name === 'CastError') {
