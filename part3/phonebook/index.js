@@ -18,7 +18,7 @@ app.get('/api/persons', (req, res) => {
 })
 
 app.get('/info', (req, res) => {
-  Person.countDocuments({}).then(count => {
+  Person.countDocuments({}).then(count => { // implemented for 3.18*
     const info = `Phonebook has info for ${count} people </br> ${new Date().toString()}`
 
     res.send(info)
@@ -38,8 +38,6 @@ app.get('/api/persons/:id', (req, res, next) => {
     })
     .catch(error => {
       console.log(error)
-      // res.status(500).end()
-      // res.status(400).send({ error: 'malformated id'})
       next(error) // if without argument jump to next route or middlewear, if with argument go to error handler middlewear
     })
 })
