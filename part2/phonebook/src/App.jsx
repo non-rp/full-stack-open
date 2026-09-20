@@ -48,8 +48,8 @@ const App = () => {
             }
           )
           .catch(error => {
-            console.log(error)
-            handleNotification(`${data.name} not updated!`, 'error')
+            console.dir(error)
+            handleNotification( error.response.data.error, 'error')
           })
       }
 
@@ -68,8 +68,8 @@ const App = () => {
         handleNotification(`${updName.name} added!`, 'success')
       })
       .catch(error => {
-        console.log(error)
-        handleNotification(`${data.name} not added!`, 'error')
+        console.dir(error)
+        handleNotification( error.response.data.error, 'error')
       })
   }
 
