@@ -100,6 +100,7 @@ const App = () => {
       .catch(error => {
         handleNotification(`${name} was already deleted!`, 'error')
         setPersons(prev => prev.filter(person => person.id != id))
+        console.error('error deleting person', error.message)
       })
   }
 
