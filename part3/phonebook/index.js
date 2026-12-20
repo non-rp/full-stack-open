@@ -1,12 +1,12 @@
-import express from 'express';
+import express from 'express'
 import morgan from 'morgan'
-import Person from './models/person.js';
+import Person from './models/person.js'
 
-morgan.token('user', (req, res) => {
+morgan.token('user', (req) => {
   return JSON.stringify(req.body)
 })
 
-const app = express();
+const app = express()
 app.use(express.json())
 app.use(morgan(':method :url :status :res[content-length] - :response-time ms :user'))
 app.use(express.static('dist'))
@@ -51,11 +51,11 @@ app.delete('/api/persons/:id', (req, res, next) => {
 })
 
 app.post('/api/persons', (req, res, next) => {
-  if(!req.body) return res.status(400).json({ error: 'Person missing!'})
+  if(!req.body) return res.status(400).json({ error: 'Person missing!' })
 
-  const {name, number} = req.body
+  const { name, number } = req.body
 
-  if(!name || !number ) return res.status(400).json({error: 'No valid data!'})
+  if(!name || !number ) return res.status(400).json({ error: 'No valid data!' })
 
   const person = new Person({
     name,
@@ -93,7 +93,7 @@ const errorHandler = (error, request, response, next) => {
   console.log(error.message)
 
   if(error.name === 'CastError') {
-    return response.status(400).send({ error: 'malformatted id'})
+    return response.status(400).send({ error: 'malformatted id' })
   } else if(error.name === 'ValidationError') {
     return response.status(400).send({ error: error.message })
   }
@@ -104,5 +104,5 @@ app.use(errorHandler)
 
 const PORT = process.env.PORT || 3001
 app.listen(PORT, () => {
-    console.log(`Server running on http://localhost:${PORT}/`)
+  console.log(`Server running on http://localhost:${PORT}/`)
 })

@@ -18,42 +18,42 @@ mongoose.set('strictQuery',false)
 mongoose.connect(url, { family: 4 })
 
 const personSchema = new mongoose.Schema({
-    name: {
-        type: String,
-        minLength: 3,
-        required: true
-    }, 
-    number: {
-        type: String,
-        minLength: 8,
-        validate: {
-            validator: function(v) {
-                return /^\d{2,3}-\d+$/.test(v)
-            }
-        },
-        required: true
-    }
+  name: {
+    type: String,
+    minLength: 3,
+    required: true
+  },
+  number: {
+    type: String,
+    minLength: 8,
+    validate: {
+      validator: function(v) {
+        return /^\d{2,3}-\d+$/.test(v)
+      }
+    },
+    required: true
+  }
 })
 
 const Person = mongoose.model('Person', personSchema)
 
 const person = new Person({
-    name: name,     
-    number
+  name: name,
+  number
 })
 
 if(name && process.argv.length === 5) {
-    person.save().then(result => {
-        console.log(`added ${name} number ${number} to phonebook!`)
-        mongoose.connection.close()
-    })      
+  person.save().then(() => {
+    console.log(`added ${name} number ${number} to phonebook!`)
+    mongoose.connection.close()
+  })
 }
 
 if(process.argv.length === 3) {
-    Person.find({}).then(result => {
-        result.forEach(person => {
-            console.log(`${person.name} ${person.number}`)
-            mongoose.connection.close()
-        })
+  Person.find({}).then(result => {
+    result.forEach(person => {
+      console.log(`${person.name} ${person.number}`)
+      mongoose.connection.close()
     })
+  })
 }
