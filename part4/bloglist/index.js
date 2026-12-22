@@ -1,5 +1,6 @@
-const express = require('express')
-const mongoose = require('mongoose')
+import express from 'express'
+import mongoose from 'mongoose'
+import {PORT, MONGODB_URI} from './utils/config.js'
 
 const app = express()
 
@@ -12,8 +13,7 @@ const blogSchema = mongoose.Schema({
 
 const Blog = mongoose.model('Blog', blogSchema)
 
-const mongoUrl = 'mongodb://localhost/bloglist'
-mongoose.connect(mongoUrl, { family: 4 })
+mongoose.connect(MONGODB_URI, { family: 4 })
 
 app.use(express.json())
 
@@ -31,7 +31,6 @@ app.post('/api/blogs', (request, response) => {
   })
 })
 
-const PORT = 3003
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`)
 })
