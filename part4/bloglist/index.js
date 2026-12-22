@@ -1,19 +1,8 @@
 import express from 'express'
-import mongoose from 'mongoose'
-import {PORT, MONGODB_URI} from './utils/config.js'
+import {PORT} from './utils/config.js'
+import Blog from './models/blog.js'
 
 const app = express()
-
-const blogSchema = mongoose.Schema({
-  title: String,
-  author: String,
-  url: String,
-  likes: Number,
-})
-
-const Blog = mongoose.model('Blog', blogSchema)
-
-mongoose.connect(MONGODB_URI, { family: 4 })
 
 app.use(express.json())
 
